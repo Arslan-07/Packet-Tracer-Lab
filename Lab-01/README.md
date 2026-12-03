@@ -68,7 +68,7 @@ Execute the following command:
 ping 192.168.1.2
 ```
 
-**Expected Result:** Successful ICMP replies from PC1.
+**Result:** Successful ICMP replies from PC1.
 
 ![Ping Verification](lab-01-ping-verification.png)
 
