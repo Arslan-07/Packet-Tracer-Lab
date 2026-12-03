@@ -1,64 +1,95 @@
-# Lab 02 – Basic LAN Setup
+# Lab 02: Basic LAN Setup Using a Cisco Switch
 
-## Overview
-This lab demonstrates how to build a basic Local Area Network (LAN) using Cisco Packet Tracer. Four PCs are connected through a Cisco 2960 switch to establish communication within the same network.
+## 1. Overview
 
-## Objectives
-- Build a basic LAN topology.
-- Connect multiple PCs using a network switch.
-- Configure static IP addresses.
-- Understand subnet masks.
-- Test network connectivity using the Ping command.
+This lab demonstrates how to build a basic Local Area Network (LAN) using Cisco Packet Tracer.
 
-## Network Topology
+Four PCs are connected to a Cisco Catalyst 2960 switch in a star topology. Static IPv4 addresses are configured on each PC to establish communication within the same local network.
+
+Connectivity is verified using ICMP ping tests.
+
+## 2. Learning Objectives
+
+- Understand basic LAN architecture.
+- Build a star topology using a network switch.
+- Connect multiple end devices through a switch.
+- Configure static IPv4 addresses.
+- Understand network addresses and subnet masks.
+- Learn the basic role of a Layer 2 switch.
+- Verify connectivity using ICMP ping.
+- Perform basic network troubleshooting.
+
+## 3. Network Topology
+
 **Topology Type:** Star Topology
 
-![Network Topology](lab-02-topology.png)
-
-### Devices Used
+**Devices Used:**
 
 | Device | Quantity |
 |---|---:|
-| Cisco 2960 Switch | 1 |
+| Cisco Catalyst 2960 Switch | 1 |
 | PCs | 4 |
 | Copper Straight-Through Cables | 4 |
 
-## IP Addressing Scheme
+All four PCs are connected to a central Cisco 2960 switch.
 
-| Device | IP Address | Subnet Mask |
+![Lab 02 Network Topology](lab-02-topology.png)
+
+## 4. IP Addressing Scheme
+
+| Device | IPv4 Address | Subnet Mask |
 |---|---|---|
 | PC0 | 192.168.1.1 | 255.255.255.0 |
 | PC1 | 192.168.1.2 | 255.255.255.0 |
 | PC2 | 192.168.1.3 | 255.255.255.0 |
 | PC3 | 192.168.1.4 | 255.255.255.0 |
 
-**Network Address:** 192.168.1.0/24
+**Network Information:**
 
-**Default Gateway:** Not configured (same LAN communication).
+- Network Address: `192.168.1.0/24`
+- Subnet Mask: `255.255.255.0`
+- Default Gateway: Not required for communication within this LAN.
+- IP Configuration: Static
 
-## Physical Connections
+All four PCs belong to the same IPv4 subnet.
 
-| Device | Switch Port |
+## 5. Physical Connections
+
+Each PC is connected to the Cisco 2960 switch using a Copper Straight-Through cable.
+
+| End Device | Switch Interface |
 |---|---|
 | PC0 | Fa0/1 |
 | PC1 | Fa0/2 |
 | PC2 | Fa0/3 |
 | PC3 | Fa0/4 |
 
-## Configuration Steps
+## 6. Configuration Procedure
 
-1. Added one Cisco 2960 switch.
-2. Added four PCs to the workspace.
-3. Connected all PCs to the switch using Copper Straight-Through cables.
-4. Configured static IP addresses on all PCs.
-5. Verified physical connectivity through green link indicators.
-6. Tested communication using the Ping command.
+1. Open Cisco Packet Tracer.
+2. Add one Cisco Catalyst 2960 switch.
+3. Add four PCs to the workspace.
+4. Connect each PC to the switch using Copper Straight-Through cables.
+5. Open PC0 and navigate to Desktop → IP Configuration.
+6. Assign IP address `192.168.1.1` with subnet mask `255.255.255.0`.
+7. Configure the remaining PCs using their respective IP addresses.
+8. Verify that all physical links become active.
+9. Open the Command Prompt on PC0.
+10. Perform ping tests to verify communication with all other PCs.
 
-## Connectivity Testing
+## 7. Connectivity Verification
 
-![Connectivity Testing](lab-02-ping-verification.png)
+Connectivity was tested from PC0 to all three destination PCs.
 
-The following connectivity tests were successful:
+**Ping Commands:**
+
+```bash
+ping 192.168.1.2
+ping 192.168.1.3
+ping 192.168.1.4
+```
+
+**Connectivity Test Results:**
 
 | Source | Destination | Result |
 |---|---|---|
@@ -66,26 +97,65 @@ The following connectivity tests were successful:
 | PC0 | PC2 | Successful |
 | PC0 | PC3 | Successful |
 
-**Ping Test Results:**
-- Packets Sent: 4
-- Packets Received: 4
-- Packet Loss: 0%
+**Observed Result:**
 
-## Skills Learned
+- All three destination PCs responded successfully.
+- ICMP connectivity was established.
+- No packet loss was reported in the documented tests.
 
-- Basic LAN setup
-- Cisco switch connectivity
-- Static IP configuration
-- Subnet mask configuration
-- Ping and ICMP connectivity testing
+![Lab 02 Ping Verification](lab-02-ping-verification.png)
+
+## 8. Role of the Network Switch
+
+A Layer 2 switch connects multiple devices within a LAN.
+
+Its main functions include:
+
+- Learning source MAC addresses.
+- Building and maintaining a MAC address table.
+- Forwarding Ethernet frames based on destination MAC addresses.
+- Filtering frames when the destination is known.
+- Flooding unknown unicast and broadcast frames within the VLAN.
+
+In this lab, the Cisco 2960 switch provides connectivity between all four PCs.
+
+## 9. Troubleshooting
+
+If a PC cannot communicate with another PC, check:
+
+1. Physical Ethernet cable connections.
+2. Switch interface status.
+3. Correct IP address configuration.
+4. Correct subnet mask.
+5. Duplicate IP addresses.
+6. Whether devices belong to the same VLAN.
+7. Ping command and destination IP address.
+
+## 10. Key Concepts Learned
+
+- Local Area Network (LAN)
+- Star topology
+- Cisco Catalyst 2960 switch
+- Layer 2 switching fundamentals
+- Ethernet connectivity
+- Static IPv4 addressing
+- Subnet masks
+- MAC address learning
+- ICMP and ping
 - Basic network troubleshooting
 
-## Tools Used
-- Cisco Packet Tracer
+## 11. Lab Outcome
 
-## Project File
+Successfully configured a basic LAN using one Cisco Catalyst 2960 switch and four PCs.
+
+All four devices were assigned static IPv4 addresses within the same subnet, and successful connectivity was verified from PC0 to PC1, PC2, and PC3.
+
+## 12. Project Files
+
+**Cisco Packet Tracer Project:**
+
 `CCNA_Lab_02_Basic_LAN_Setup.pkt`
 
-## Lab Status
-**Completed Successfully**
----
+**Tool:** Cisco Packet Tracer  
+**Learning Path:** CCNA Networking Fundamentals  
+**Author:** Arsalan Younis
