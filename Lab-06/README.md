@@ -1,95 +1,119 @@
-# Lab 06 – Router Basic Configuration
+# Lab 06 – Basic Cisco Router Configuration
 
 **CCNA Practical Networking Lab | Cisco Packet Tracer**
 
 ## Overview
 
-In this lab, I performed basic Cisco router configuration using Cisco Packet Tracer. I configured the router hostname, enable secret password, console password, MOTD banner, and GigabitEthernet interface IP address.
+This lab focuses on basic Cisco IOS router configuration using Cisco Packet Tracer.
 
-I also verified interface status and tested network connectivity between PCs and the router.
+The practical covers essential router administration tasks, including hostname configuration, privileged EXEC password, console password, MOTD banner, and IPv4 interface configuration.
+
+The router interface was enabled, and connectivity was verified between the router and connected PCs using the `ping` command.
 
 ## Objectives
 
-- Configure router hostname.
-- Configure enable secret password.
-- Configure console password.
-- Configure MOTD banner.
-- Assign an IP address to the router interface.
+- Understand basic Cisco IOS configuration modes.
+- Configure a router hostname.
+- Configure an enable secret password.
+- Configure console access password.
+- Configure a Message of the Day (MOTD) banner.
+- Assign an IPv4 address to a router interface.
 - Enable the router interface using `no shutdown`.
-- Configure PC IP addresses.
-- Verify interface status.
-- Test network connectivity using ping.
-- Save router configuration.
+- Configure static IP addresses on PCs.
+- Verify interface status using Cisco IOS commands.
+- Test network connectivity using ICMP ping.
+- Save router configuration to startup configuration.
 
 ## Network Topology
 
-![Lab 06 Network Topology](topology.png)
+The topology consists of one Cisco 1941 router connected to a Cisco 2960 switch, with two PCs connected to the switch.
 
-## Devices Used
+### Devices Used
 
 - 1 × Cisco 1941 Router (R1)
 - 1 × Cisco 2960 Switch (SW1)
 - 2 × PCs (PC0 and PC1)
 - Copper Straight-Through Cables
 
-## IP Addressing Table
+### Topology Diagram
+
+![Lab 06 Network Topology](topology.png)
+
+## IP Addressing Scheme
 
 | Device | Interface | IP Address | Subnet Mask |
 |---|---|---|---|
-| R1 | G0/0 | 192.168.10.1 | 255.255.255.0 |
+| R1 | GigabitEthernet0/0 | 192.168.10.1 | 255.255.255.0 |
 | PC0 | FastEthernet0 | 192.168.10.10 | 255.255.255.0 |
 | PC1 | FastEthernet0 | 192.168.10.11 | 255.255.255.0 |
 
-**Default Gateway:** 192.168.10.1
+**Default Gateway for both PCs:** `192.168.10.1`
 
 ## Router Configuration
 
-### 1. Configure Hostname
+The Cisco 1941 router was configured using Cisco IOS CLI.
 
-```bash
+### 1. Enter Privileged EXEC Mode
+
+```cisco
 enable
+```
+
+### 2. Enter Global Configuration Mode and Configure Hostname
+
+```cisco
 configure terminal
 hostname R1
 ```
 
-### 2. Configure Enable Secret
+### 3. Configure Enable Secret Password
 
-```bash
+```cisco
 enable secret CCNA123
 ```
 
-### 3. Configure Console Password
+The `enable secret` command configures an encrypted privileged EXEC password in the router configuration.
 
-```bash
+### 4. Configure Console Password
+
+```cisco
 line console 0
 password CCNA123
 login
 exit
 ```
 
-### 4. Configure MOTD Banner
+The `login` command enables password authentication on the console line.
 
-```bash
+### 5. Configure MOTD Banner
+
+```cisco
 banner motd #Unauthorized Access Prohibited!#
 ```
 
-### 5. Configure Router Interface
+The MOTD banner displays a warning message when someone accesses the device.
 
-```bash
+### 6. Configure Router Interface
+
+```cisco
 interface gigabitEthernet 0/0
 ip address 192.168.10.1 255.255.255.0
 no shutdown
 exit
 ```
 
-### 6. Save Configuration
+The router interface was assigned the IP address `192.168.10.1/24` and enabled using `no shutdown`.
 
-```bash
+### 7. Save Router Configuration
+
+```cisco
 end
 copy running-config startup-config
 ```
 
-## Router Configuration Screenshots
+This command saves the current running configuration to the startup configuration so it can be retained after a restart.
+
+## Router Configuration Evidence
 
 ### Router Configuration – Part 1
 
@@ -101,68 +125,105 @@ copy running-config startup-config
 
 ## Interface Verification
 
-Command used:
+The following command was used to verify the router interface status:
 
-```bash
+```cisco
 show ip interface brief
 ```
 
 ![Interface Verification](interface-verification.png)
 
-**Result:** GigabitEthernet0/0 successfully configured with IP address 192.168.10.1 and interface status UP/UP.
+**Result:** GigabitEthernet0/0 was successfully configured with IP address `192.168.10.1` and interface status `up/up`.
 
 ## Connectivity Testing
 
-The following ping tests were performed successfully:
+Connectivity was tested using ICMP ping commands.
 
-**1. PC0 to Router R1**
+### Test 1: PC0 to Router R1
 
 ```bash
 ping 192.168.10.1
 ```
 
-**2. PC0 to PC1**
+Result: Successful connectivity.
+
+### Test 2: PC0 to PC1
 
 ```bash
 ping 192.168.10.11
 ```
 
+Result: Successful connectivity.
+
+### Ping Verification
+
 ![Ping Verification](ping-verification.png)
 
-**Result:**
+**Test Results:**
+
 - Router connectivity: Successful
 - PC-to-PC connectivity: Successful
-- Packets sent: 4
-- Packets received: 4
-- Packet loss: 0%
+- Packets Sent: 4
+- Packets Received: 4
+- Packet Loss: 0%
 
-## Commands Practiced
+## Important Cisco IOS Commands Practiced
 
 | Command | Purpose |
 |---|---|
 | `enable` | Enter privileged EXEC mode |
 | `configure terminal` | Enter global configuration mode |
-| `hostname R1` | Change router hostname |
-| `enable secret` | Configure privileged mode password |
-| `line console 0` | Configure console access |
-| `banner motd` | Configure login warning |
-| `interface g0/0` | Select router interface |
-| `ip address` | Assign interface IP address |
-| `no shutdown` | Enable interface |
+| `hostname R1` | Configure router hostname |
+| `enable secret` | Configure privileged EXEC password |
+| `line console 0` | Enter console line configuration |
+| `password` | Configure console password |
+| `login` | Enable console password authentication |
+| `banner motd` | Configure login warning banner |
+| `interface g0/0` | Enter interface configuration mode |
+| `ip address` | Assign IPv4 address |
+| `no shutdown` | Enable router interface |
 | `show ip interface brief` | Verify interface status |
-| `show running-config` | View current configuration |
+| `show running-config` | Display current running configuration |
 | `copy running-config startup-config` | Save configuration |
 
-## What I Learned
+## Key Learning Outcomes
 
-- Basic Cisco router configuration.
+Through this practical lab, I learned:
+
+- Basic Cisco IOS router configuration.
 - Different Cisco IOS configuration modes.
 - Router hostname and password configuration.
-- Router interface IP addressing.
+- Console access configuration.
+- MOTD banner configuration.
+- Router interface IPv4 addressing.
 - Enabling router interfaces.
-- Interface verification and troubleshooting.
+- Verifying interface status.
 - Saving router configuration.
-- Testing connectivity using ICMP ping.
+- Testing network connectivity using ICMP ping.
 
-  
-**GitHub:** [Arslan-07](https://github.com/Arslan-07)
+## Tools and Technologies Used
+
+- Cisco Packet Tracer
+- Cisco 1941 Router
+- Cisco 2960 Switch
+- Two PCs
+- Cisco IOS CLI
+
+## Lab Files
+
+| File | Description |
+|---|---|
+| `Lab-06.pkt` | Complete Packet Tracer project |
+| `topology.png` | Network topology |
+| `router-configuration-1.png` | Router configuration screenshot, Part 1 |
+| `router-configuration-2.png` | Router configuration screenshot, Part 2 |
+| `interface-verification.png` | Router interface verification |
+| `ping-verification.png` | Connectivity test results |
+
+## Author
+
+**Arslan Younis**
+
+GitHub: [Arslan-07](https://github.com/Arslan-07)
+
+Repository: [Packet-Tracer-Lab](https://github.com/Arslan-07/Packet-Tracer-Lab)
