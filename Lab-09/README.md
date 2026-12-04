@@ -1,115 +1,150 @@
-# Lab-09: IPv4 Address Classes and Private/Public IP Addresses
+# Lab 09 – IPv4 Address Classes and Private/Public IP Addresses
 
-## 🎯 Overview
+## Overview
 
-In this lab, I explored IPv4 addressing, historical IPv4 address classes, default subnet masks, and private versus public IP addresses using Cisco Packet Tracer.
+In this lab, I practiced identifying IPv4 address classes, default subnet masks, and private and special-purpose IPv4 addresses using Cisco Packet Tracer.
 
-I created a basic network topology consisting of four PCs connected to a Cisco 2960 switch. Each PC was configured with a different IPv4 address to practice identifying IP classes and address types.
+I created a basic LAN topology consisting of four PCs connected to a Cisco 2960 switch. Each PC was assigned a different IPv4 address to study address classes and identify the type of address.
 
-## 🎯 Objectives
+## Objectives
 
-- Understand IPv4 addressing and its 32-bit structure.
-- Identify IPv4 Classes A, B, C, D, and E.
-- Understand default subnet masks.
-- Identify private IPv4 address ranges.
-- Understand public and special-purpose IP addresses.
+- Understand the 32-bit structure of IPv4 addresses.
+- Identify historical IPv4 Classes A, B, C, D, and E.
+- Understand classful default subnet masks.
+- Identify the private IPv4 address ranges.
+- Distinguish private addresses from public and special-purpose addresses.
 - Verify IP configurations using the `ipconfig` command.
 
-## 🖥️ Network Topology
+## Network Topology
 
 The network consists of:
 
 - 4 PCs
-- 1 Cisco 2960 Switch
+- 1 Cisco 2960 switch
 - Copper Straight-Through cables
-
-### Network Topology Diagram
 
 ![Network Topology](topology.png)
 
-## 🌐 IP Addressing Configuration
+## IPv4 Addressing Configuration
 
-The following IPv4 addresses were assigned to the PCs:
+The following IPv4 addresses and subnet masks were configured:
 
-| Device | IPv4 Address | Subnet Mask | Class | Address Type |
+| Device | IPv4 Address | Subnet Mask | Historical Class | Address Type |
 |---|---|---|---|---|
-| PC0 | 10.0.0.1 | 255.0.0.0 | A | Private |
-| PC1 | 172.16.0.1 | 255.255.0.0 | B | Private |
-| PC2 | 192.168.1.1 | 255.255.255.0 | C | Private |
-| PC3 | 192.0.0.1 | 255.255.255.0 | C | Special-purpose |
+| PC0 | `10.0.0.1` | `255.0.0.0` (`/8`) | A | Private |
+| PC1 | `172.16.0.1` | `255.255.0.0` (`/16`) | B | Private |
+| PC2 | `192.168.1.1` | `255.255.255.0` (`/24`) | C | Private |
+| PC3 | `192.0.0.1` | `255.255.255.0` (`/24`) | C | Special-purpose |
 
-## 📚 IPv4 Address Classes
+## IPv4 Address Classes
 
-IPv4 addresses are 32-bit addresses divided into five historical classes.
+Historically, IPv4 addresses were divided into five classes based on their first octet.
 
-| Class | First Octet Range | Default Subnet Mask |
+| Class | First Octet Range | Historical Default Mask | Purpose |
+|---|---:|---|---|
+| A | 1–126 | `255.0.0.0` (`/8`) | Unicast |
+| B | 128–191 | `255.255.0.0` (`/16`) | Unicast |
+| C | 192–223 | `255.255.255.0` (`/24`) | Unicast |
+| D | 224–239 | Not applicable | Multicast |
+| E | 240–255 | Not applicable | Reserved/experimental |
+
+**Important:** Classful addressing is a historical addressing system. Modern IPv4 networks generally use CIDR (Classless Inter-Domain Routing), which allows flexible subnet sizes.
+
+## Private IPv4 Address Ranges
+
+Private IPv4 addresses are used inside private networks and are not directly routable across the public internet.
+
+The three private IPv4 ranges defined by RFC 1918 are:
+
+| Private Range | CIDR | Historical Class |
 |---|---|---|
-| A | 1–126 | 255.0.0.0 |
-| B | 128–191 | 255.255.0.0 |
-| C | 192–223 | 255.255.255.0 |
-| D | 224–239 | Not Applicable |
-| E | 240–255 | Not Applicable |
+| `10.0.0.0 – 10.255.255.255` | `10.0.0.0/8` | A |
+| `172.16.0.0 – 172.31.255.255` | `172.16.0.0/12` | B |
+| `192.168.0.0 – 192.168.255.255` | `192.168.0.0/16` | C |
 
-## 🔐 Private IPv4 Address Ranges
+The addresses assigned to PC0, PC1, and PC2 belong to these private ranges.
 
-Private IPv4 addresses are commonly used in internal networks and are not directly routable over the public internet.
+## Private, Public, and Special-Purpose Addresses
 
-The three private IPv4 ranges are:
+- **Private IP:** Used within private networks, such as `192.168.1.1`.
+- **Public IP:** A globally routable address assigned for communication over the public internet.
+- **Special-purpose IP:** Reserved for specific technical functions and not necessarily usable as an ordinary public or private host address.
 
-- Class A: `10.0.0.0/8`
-- Class B: `172.16.0.0/12`
-- Class C: `192.168.0.0/16`
+In this lab, PC3 uses `192.0.0.1`, which belongs to the special-purpose `192.0.0.0/24` address block. It should not be classified as an RFC 1918 private address or an ordinary public IP.
 
-## 🔎 IP Configuration Verification
+**Note:** This lab demonstrates address identification. It does not include a practical public-IP configuration or internet connectivity test.
+
+## IP Configuration Verification
 
 I used the following command on each PC to verify its IPv4 configuration:
 
-```bash
+```text
 ipconfig
 ```
 
-The IP addresses and subnet masks were successfully displayed.
+The command displays the configured IP address, subnet mask, and other available network information.
 
-## 📸 Practical Screenshots
+## Practical Screenshots
 
-### PC0 IP Configuration
+### PC0 – IP Configuration
+
 ![PC0 IP Configuration](pc0-ip-configuration.png)
 
-### PC1 IP Configuration
+### PC1 – IP Configuration
+
 ![PC1 IP Configuration](pc1-ip-configuration.png)
 
-### PC2 IP Configuration
+### PC2 – IP Configuration
+
 ![PC2 IP Configuration](pc2-ip-configuration.png)
 
-### PC3 IP Configuration
+### PC3 – IP Configuration
+
 ![PC3 IP Configuration](pc3-ip-configuration.png)
 
 ### IPv4 Address Identification
+
 ![IP Identification](ip-identification.png)
 
-## 📖 Key Learnings
+## Important Networking Concepts
 
-Through this practical lab, I learned:
+- IPv4 addresses are 32 bits long.
+- The first octet helps identify the historical address class.
+- Historical Classes A, B, and C have different default subnet masks.
+- Private IPv4 addresses are defined by three RFC 1918 ranges.
+- Not every non-private IP address is an ordinary public IP; some address blocks are reserved for special purposes.
+- CIDR is used in modern IPv4 network design.
 
-- IPv4 addresses consist of 32 bits.
-- Historical IPv4 addressing includes Classes A, B, C, D, and E.
-- Each class has a different default subnet mask where applicable.
-- Private IP addresses are used in internal networks.
-- Public and special-purpose IP addresses have different purposes.
-- The `ipconfig` command helps verify IP configuration.
+## Key Learnings
 
-## 🛠️ Tools and Technologies
+Through this lab, I practiced:
+
+- Identifying IPv4 address classes.
+- Understanding historical default subnet masks.
+- Recognizing private IPv4 address ranges.
+- Distinguishing private and special-purpose addresses.
+- Checking IP configurations using `ipconfig`.
+
+## Tools and Technologies
 
 - Cisco Packet Tracer
 - IPv4 Addressing
-- IP Configuration
-- Networking Fundamentals
+- Subnet Masks
+- Private and Special-Purpose IP Addresses
 
-## ✅ Lab Status
+## Lab Results
 
-**Completed — IPv4 Address Classes and Private/Public IP Address Identification.**
+- Created a basic LAN topology using four PCs and one Cisco 2960 switch.
+- Configured four different IPv4 addresses.
+- Practiced identifying historical IPv4 address classes.
+- Identified private and special-purpose IPv4 addresses.
+- Verified PC configurations using `ipconfig`.
+
+## Lab Status
+
+**Completed – IPv4 Address Classes and Private/Special-Purpose IP Address Identification.**
 
 ---
 
-
-GitHub: [Arslan-07](https://github.com/Arslan-07)
+**Author:** Arsalan Younis  
+**GitHub:** [Arslan-07](https://github.com/Arslan-07)
