@@ -1,10 +1,3 @@
-# CCNA Lab 13 – VLSM Subnetting
-
-![Cisco](https://img.shields.io/badge/Cisco-Packet_Tracer-049FD9?logo=cisco&logoColor=white)
-![Networking](https://img.shields.io/badge/Networking-VLSM-blue)
-![VLAN](https://img.shields.io/badge/Technology-VLAN-green)
-![Routing](https://img.shields.io/badge/Routing-Inter--VLAN-orange)
-![Status](https://img.shields.io/badge/Status-Completed-success)
 # Lab 13 — VLSM Subnetting and Inter-VLAN Routing
 
 ![Cisco Packet Tracer](https://img.shields.io/badge/Platform-Cisco%20Packet%20Tracer-blue)
