@@ -7,7 +7,7 @@
 
 ## 1. Lab Overview
 
-This lab demonstrates **Classless Inter-Domain Routing (CIDR)** and **Route Summarization** using Cisco Packet Tracer 9.0.
+This lab demonstrates **Classless Inter-Domain Routing (CIDR)** and **Route Summarization** using Cisco Packet Tracer.
 
 The objective is to understand how CIDR notation represents network prefixes and how multiple smaller network routes can be combined into a single summarized route.
 
