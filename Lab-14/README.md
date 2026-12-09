@@ -1,4 +1,4 @@
-# Lab 14 — CIDR and Route Summarization
+# Lab-14 — CIDR and Route Summarization
 
 ![Cisco Packet Tracer](https://img.shields.io/badge/Platform-Cisco%20Packet%20Tracer%209.0-blue)
 ![Networking](https://img.shields.io/badge/Domain-Computer%20Networking-orange)
